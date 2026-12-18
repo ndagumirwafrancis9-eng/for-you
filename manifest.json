@@ -1,0 +1,20 @@
+{
+  "name": "A Birthday Surprise for You",
+  "short_name": "For You",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020204",
+  "theme_color": "#020204",
+  "icons": [
+    {
+      "src": "images/sunset-heart-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/sunset-heart-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

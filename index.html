@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#020204" />
+  <meta name="description" content="A midnight birthday surprise from the heart of Venice." />
+  <title>Midnight in Venice | Birthday Surprise</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="images/sunset-heart-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="venice-watermark" aria-hidden="true">
+    <svg viewBox="0 0 960 420" role="presentation">
+      <defs>
+        <linearGradient id="canalGlow" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#E5A93C" stop-opacity=".58" />
+          <stop offset="1" stop-color="#D95D39" stop-opacity=".08" />
+        </linearGradient>
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <g fill="#060608" stroke="url(#canalGlow)" stroke-width="2" filter="url(#softGlow)">
+        <path d="M66 282V153h34v-37h24v66h25v-94h38v27h23v-58h42v42h22v-79h48v104h21v-57h44v83h26v-41h39v62h26v-97h44v41h27v-66h43v92h27v-40h36v81h25v-61h40v159z" />
+        <path d="M278 129h35v-34h-35zm155 26h34v-33h-34zm132-28h35V93h-35zm116 51h34v-34h-34z" fill="#060608" />
+        <path d="M105 282q153-17 300 0t300 0q83-9 150 0v28H105z" />
+      </g>
+      <g fill="none" stroke="url(#canalGlow)" stroke-linecap="round" filter="url(#softGlow)">
+        <path d="M82 327q105-13 212 0t212 0 212 0 166 0" stroke-width="3" />
+        <path d="M150 351q80-9 160 0t160 0 160 0 145 0" stroke-width="2" opacity=".7" />
+        <path d="M257 373q61-7 122 0t122 0 122 0 90 0" stroke-width="1.5" opacity=".55" />
+      </g>
+      <path d="M357 279q39 20 99 0l38-15q-6 15-24 22-38 17-92 6-24-5-40-18 10 3 19 5zm132-18 21-40 7 2-11 45z" fill="#060608" stroke="#E5A93C" stroke-width="2" filter="url(#softGlow)" />
+      <path d="M504 220v42m0-42 28 20m-28-20-19 26" fill="none" stroke="#E5A93C" stroke-width="2" opacity=".8" />
+    </svg>
+  </div>
+
+  <!-- Floating Venetian water-light particles -->
+  <div class="bokeh-bg">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- 1. PARTICLE HEART SPLASH SCREEN -->
+  <section id="splash-screen" class="screen active">
+    <canvas id="heartCanvas"></canvas>
+    <div class="splash-loader">
+      <p class="splash-hint">A little love is on its way</p>
+      <div class="splash-progress" id="splash-progress" role="progressbar" aria-label="Forming your golden heart" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="heart-progress"></span>
+      </div>
+      <p class="splash-caption" id="splash-caption">Gathering a little Venetian magic <span aria-hidden="true">✦</span></p>
+    </div>
+  </section>
+
+  <!-- 2. DECEMBER 23 COUNTDOWN LOCK SCREEN -->
+  <section id="lock-screen" class="screen">
+    <div class="glass-card lock-card" id="lock-card">
+      <div class="lock-icon" id="lock-icon" aria-hidden="true">🔒</div>
+      <button class="badge developer-trigger" id="developer-trigger" type="button" aria-label="Birthday edition">A LITTLE SURPRISE FOR YOU</button>
+      <h1 class="cursive-title">Almost Time...</h1>
+      <p class="subtitle">Something made just for you is waiting to be opened.</p>
+
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="time-box"><span id="days">00</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+      </div>
+
+      <button id="unlock-btn" class="sunset-btn locked" type="button" aria-disabled="true">Opens December 23</button>
+    </div>
+  </section>
+
+  <!-- 3. MAIN APP SCREENS -->
+  <main id="main-app" class="screen">
+    <header class="venice-header">
+      <p>23 DEC <span aria-hidden="true">•</span> VENEZIA</p>
+    </header>
+    <div class="audio-control">
+      <button id="ambient-toggle" class="ambient-toggle" type="button" aria-label="Turn music on" aria-pressed="false" title="Toggle Venetian music">
+        <span aria-hidden="true">♪</span>
+      </button>
+      <span id="ambient-status" class="visually-hidden" role="status" aria-live="polite">Add music/venice.mp3 to enable music.</span>
+    </div>
+    <audio id="ambient-audio" src="music/venice.mp3" preload="none" loop playsinline></audio>
+
+    <!-- TAB 1: TODAY -->
+    <div id="tab-today" class="tab-content active">
+      <span class="badge">A DAY THAT'S ALL YOURS</span>
+      <h1 class="hero-title"><span class="hero-greeting">Happy Birthday,</span><br>Bestie <span class="hero-sparkle" aria-hidden="true">✷</span></h1>
+
+      <div class="glass-card hero-card">
+        <div class="glow-heart" aria-hidden="true">✦</div>
+        <p class="eyebrow">A NIGHT TO REMEMBER · VENEZIA</p>
+        <h2>Celebrating You Today</h2>
+        <p>Here is to another year of endless laughs, late-night talks, and unforgettable memories together.</p>
+        <div class="hero-actions">
+          <button class="sunset-btn" id="lantern-btn" type="button">Release a Birthday Lantern <span aria-hidden="true">✨</span></button>
+          <button class="wish-btn" id="wish-btn" type="button">Make a birthday wish <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <section class="dedication-card" aria-label="A birthday note from Munashe">
+        <span class="dedication-ornament" aria-hidden="true">✦</span>
+        <p class="eyebrow">ONE THING TO KEEP</p>
+        <blockquote>You have been part of some of my happiest ordinary moments. I hope you know I carry that with me—and that the world is better with you in it.</blockquote>
+        <p class="dedication-signature">Always in your corner, Munashe</p>
+      </section>
+      <details class="story-card">
+        <summary>
+          <span>
+            <span class="eyebrow">THE QUESTION THAT STARTED IT ALL</span>
+            <span class="story-title">“What are we?”</span>
+            <span class="story-prompt">Our story, in three little chapters</span>
+          </span>
+          <span class="story-toggle" aria-hidden="true">+</span>
+        </summary>
+        <ol class="story-timeline">
+          <li>
+            <span class="story-marker" aria-hidden="true">01</span>
+            <div><h3>The beginning</h3><p>When we first met, you asked, “What are we?”</p></div>
+          </li>
+          <li>
+            <span class="story-marker" aria-hidden="true">02</span>
+            <div><h3>Best friends</h3><p>Then we became besties—sharing the laughs, the talks, and all the little moments I hold close.</p></div>
+          </li>
+          <li>
+            <span class="story-marker" aria-hidden="true">03</span>
+            <div><h3>And then, us</h3><p>Then we became lovers. I got to fall for my best friend, and I will always treasure that.</p></div>
+          </li>
+        </ol>
+        <p class="story-closing">Best friends first. Lovers after. My favorite kind of story.</p>
+      </details>
+      <p class="visually-hidden" id="lantern-status" role="status" aria-live="polite"></p>
+
+      <section class="gift-voucher" aria-labelledby="voucher-title">
+        <p class="eyebrow">A LITTLE SOMETHING TO LOOK FORWARD TO</p>
+        <h2 id="voucher-title">Venetian Gift Voucher</h2>
+        <div class="scratch-surface">
+          <div class="voucher-secret">
+            <span class="voucher-kicker">ONE GOLDEN EVENING</span>
+            <p>Good for One Dinner &amp; Gelato Date On Me <span aria-hidden="true">🥂</span></p>
+          </div>
+          <canvas id="scratch-canvas" role="img" aria-label="Scratch the gold foil to reveal your birthday voucher"></canvas>
+        </div>
+        <div class="scratch-actions">
+          <p>Rub the gold with your finger to reveal your surprise.</p>
+          <button class="developer-secondary scratch-reveal" id="scratch-reveal-btn" type="button">Reveal without scratching</button>
+        </div>
+        <p class="scratch-status" id="scratch-status" role="status" aria-live="polite">Your surprise is hiding under the gold.</p>
+      </section>
+      <p class="hero-note">Made with love, just for you <span aria-hidden="true">♡</span></p>
+    </div>
+
+    <!-- TAB 2: GALLERY ("GOLDEN HOUR MEMORIES") -->
+    <div id="tab-gallery" class="tab-content">
+      <p class="eyebrow">POSTCARDS · 23 DECEMBER</p>
+      <h2 class="section-title">Postcards from Venice</h2>
+
+      <section class="gallery-film-panel" aria-labelledby="gallery-film-title">
+        <div class="gallery-film-frame">
+          <video id="gallery-film" muted loop playsinline preload="none" poster="images/photo1.jpg" aria-label="Silent looping birthday memory" hidden>
+            <source src="videos/our-story.mp4.mp4" type="video/mp4">
+          </video>
+          <div class="gallery-film-fallback" id="gallery-film-fallback">
+            <img src="images/photo1.jpg" alt="" aria-hidden="true">
+            <div class="film-fallback-copy">
+              <span class="film-fallback-mark" aria-hidden="true">✦</span>
+              <p class="film-fallback-title">A moving memory goes here</p>
+              <p id="gallery-film-fallback-detail">A Venetian memory will appear here.</p>
+            </div>
+          </div>
+          <button class="film-play-button" id="gallery-film-play" type="button" hidden>Play silently <span aria-hidden="true">▶</span></button>
+          <span class="film-silent-badge">SILENT · AUTOPLAY · LOOP</span>
+        </div>
+        <p class="visually-hidden" id="gallery-film-status" role="status" aria-live="polite"></p>
+        <div class="gallery-film-caption">
+          <p class="eyebrow">A LITTLE MOMENT, IN MOTION</p>
+          <h3 id="gallery-film-title">Our story, frame by frame</h3>
+          <p>A quiet loop to keep one of your favorite memories close.</p>
+        </div>
+      </section>
+
+      <!-- Spotlight Card -->
+      <button class="spotlight-card" type="button" onclick="openLightbox('images/photo1.jpg', 'Birthday Queen — My favorite memory of us!')">
+        <span class="spotlight-badge">★ Birthday Queen</span>
+        <span class="date-stamp">VENEZIA · 23 DEC 2026</span>
+        <img src="images/photo1.jpg" alt="Spotlight memory of us">
+        <div class="spotlight-caption">Unforgettable Moments</div>
+      </button>
+
+      <!-- Interactive Venetian postcards -->
+      <div class="polaroid-list">
+        <div class="polaroid postcard tilt-left">
+          <div class="postcard-inner">
+            <button class="postcard-face postcard-front" type="button" aria-expanded="false" aria-label="Flip postcard: Always shining bright">
+              <img src="images/photo2.jpg" alt="A happy memory together">
+              <span class="date-stamp">VENEZIA · 23 DEC 2026</span>
+              <span class="pill">Pure Joy</span>
+              <span class="handwritten">Always shining bright ✨</span>
+              <span class="flip-hint">Tap to turn the postcard</span>
+            </button>
+            <div class="postcard-face postcard-back" aria-hidden="true">
+              <span class="postcard-postmark">VENEZIA · 23 DEC 2026</span>
+              <p class="postcard-note">You bring a little light into every room. Never forget how much joy you give to everyone lucky enough to know you.</p>
+              <div class="postcard-actions">
+                <button class="developer-secondary postcard-turn" type="button" disabled>Flip back</button>
+                <button class="developer-secondary postcard-view" type="button" data-src="images/photo2.jpg" data-caption="Always bringing the brightest energy everywhere you go." disabled>View photo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroid postcard tilt-right">
+          <div class="postcard-inner">
+            <button class="postcard-face postcard-front" type="button" aria-expanded="false" aria-label="Flip postcard: Partner in crime">
+              <img src="images/photo3.jpg" alt="A best-friend memory">
+              <span class="date-stamp">VENEZIA · 23 DEC 2026</span>
+              <span class="pill">Best Friends</span>
+              <span class="handwritten">Partner in crime 🌅</span>
+              <span class="flip-hint">Tap to turn the postcard</span>
+            </button>
+            <div class="postcard-face postcard-back" aria-hidden="true">
+              <span class="postcard-postmark">VENEZIA · 23 DEC 2026</span>
+              <p class="postcard-note">Through every high and low, I am grateful for you. Here is to all the stories we have made—and all the ones still ahead.</p>
+              <div class="postcard-actions">
+                <button class="developer-secondary postcard-turn" type="button" disabled>Flip back</button>
+                <button class="developer-secondary postcard-view" type="button" data-src="images/photo3.jpg" data-caption="Through every high and low, grateful to have you as my best friend." disabled>View photo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroid postcard tilt-left">
+          <div class="postcard-inner">
+            <button class="postcard-face postcard-front" type="button" aria-expanded="false" aria-label="Flip postcard: Cheers to your new chapter">
+              <img src="images/photo4.jpg" alt="A birthday celebration memory">
+              <span class="date-stamp">VENEZIA · 23 DEC 2026</span>
+              <span class="pill">Birthday edition</span>
+              <span class="handwritten">Cheers to your new chapter 🥂</span>
+              <span class="flip-hint">Tap to turn the postcard</span>
+            </button>
+            <div class="postcard-face postcard-back" aria-hidden="true">
+              <span class="postcard-postmark">VENEZIA · 23 DEC 2026</span>
+              <p class="postcard-note">May this year bring you brave adventures, soft landings, and more reasons to celebrate than you can count.</p>
+              <div class="postcard-actions">
+                <button class="developer-secondary postcard-turn" type="button" disabled>Flip back</button>
+                <button class="developer-secondary postcard-view" type="button" data-src="images/photo4.jpg" data-caption="Wishing you a year filled with everything you deserve!" disabled>View photo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: GIFTS -->
+    <div id="tab-gift" class="tab-content">
+      <p class="eyebrow">THE VENETIAN LOOKBOOK</p>
+      <h2 class="section-title">Choose Your Present</h2>
+
+      <div id="gift-collections" class="gift-collections"></div>
+      <p id="gift-grid-status" class="wardrobe-status" role="status" aria-live="polite" hidden></p>
+
+      <section id="gift-viewer" class="outfit-viewer" aria-label="360 degree gift viewer" hidden>
+        <button id="gift-viewer-back" class="developer-secondary outfit-viewer-back" type="button">← Back</button>
+        <h3 id="gift-viewer-title" class="outfit-viewer-title"></h3>
+        <div id="gift-video-stage" class="outfit-video-stage" tabindex="0" role="group" aria-label="Drag left or right, or use the arrow keys, to rotate the selected item">
+          <video id="gift-viewer-video" muted autoplay loop playsinline preload="metadata"></video>
+        </div>
+        <button id="gift-viewer-play" class="developer-secondary outfit-viewer-play" type="button" hidden>Play silently</button>
+        <button id="gift-viewer-choose" class="sunset-btn outfit-viewer-choose" type="button">Send my choice on WhatsApp</button>
+        <p id="gift-viewer-status" class="wardrobe-status" role="status" aria-live="polite" hidden></p>
+      </section>
+    </div>
+
+    <!-- TAB 4: REASONS -->
+    <div id="tab-reasons" class="tab-content">
+      <h2 class="section-title">Why You're Amazing</h2>
+      <div class="reasons-list">
+        <div class="glass-card reason-card">
+          <span class="num">#1</span>
+          <p class="reason-text">Your kind heart & loyalty</p>
+          <button class="heart-toggle" type="button" aria-label="Like this reason" aria-pressed="false" onclick="toggleHeart(this)">♡</button>
+        </div>
+        <div class="glass-card reason-card">
+          <span class="num">#2</span>
+          <p class="reason-text">Always knowing how to cheer me up</p>
+          <button class="heart-toggle" type="button" aria-label="Like this reason" aria-pressed="false" onclick="toggleHeart(this)">♡</button>
+        </div>
+        <div class="glass-card reason-card">
+          <span class="num">#3</span>
+          <p class="reason-text">Endless laughs & inside jokes</p>
+          <button class="heart-toggle" type="button" aria-label="Like this reason" aria-pressed="false" onclick="toggleHeart(this)">♡</button>
+        </div>
+        <div class="glass-card reason-card">
+          <span class="num">#4</span>
+          <p class="reason-text">Being the best friend anyone could ask for</p>
+          <button class="heart-toggle" type="button" aria-label="Like this reason" aria-pressed="false" onclick="toggleHeart(this)">♡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: LETTER -->
+    <div id="tab-letter" class="tab-content">
+      <h2 class="section-title">A Letter For You</h2>
+      <div class="glass-card letter-paper">
+        <svg class="letter-filigree" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <g>
+              <path d="M24 142V52c0-15 12-27 27-27h91M24 105c45 0 78-33 78-78M24 72c25 0 43-18 43-43M24 126c61 0 106-45 106-106" />
+              <path d="M48 25c0 22 13 35 35 35M24 87c14 0 24-10 24-24M24 143c38 0 67-29 67-67" />
+              <circle cx="102" cy="27" r="5" /><circle cx="67" cy="43" r="3" />
+            </g>
+            <g transform="translate(1000 0) scale(-1 1)">
+              <path d="M24 142V52c0-15 12-27 27-27h91M24 105c45 0 78-33 78-78M24 72c25 0 43-18 43-43M24 126c61 0 106-45 106-106" />
+              <path d="M48 25c0 22 13 35 35 35M24 87c14 0 24-10 24-24M24 143c38 0 67-29 67-67" />
+              <circle cx="102" cy="27" r="5" /><circle cx="67" cy="43" r="3" />
+            </g>
+            <g transform="translate(0 1000) scale(1 -1)">
+              <path d="M24 142V52c0-15 12-27 27-27h91M24 105c45 0 78-33 78-78M24 72c25 0 43-18 43-43M24 126c61 0 106-45 106-106" />
+              <path d="M48 25c0 22 13 35 35 35M24 87c14 0 24-10 24-24M24 143c38 0 67-29 67-67" />
+              <circle cx="102" cy="27" r="5" /><circle cx="67" cy="43" r="3" />
+            </g>
+            <g transform="translate(1000 1000) scale(-1 -1)">
+              <path d="M24 142V52c0-15 12-27 27-27h91M24 105c45 0 78-33 78-78M24 72c25 0 43-18 43-43M24 126c61 0 106-45 106-106" />
+              <path d="M48 25c0 22 13 35 35 35M24 87c14 0 24-10 24-24M24 143c38 0 67-29 67-67" />
+              <circle cx="102" cy="27" r="5" /><circle cx="67" cy="43" r="3" />
+            </g>
+          </g>
+        </svg>
+        <div id="typewriter-text" class="letter-body"></div>
+        <div id="signature" class="signature">With love, <span>Munashe</span></div>
+      </div>
+      <section class="open-when-section" aria-labelledby="open-when-title">
+        <p class="eyebrow">SEALED WITH LOVE</p>
+        <h3 id="open-when-title">Open When...</h3>
+        <div class="open-when-list">
+          <details class="open-when">
+            <summary><span>Open when you need a smile</span><span class="wax-seal" aria-hidden="true">♥</span></summary>
+            <div class="envelope-note"><p>Borrow one of my favorite memories of you: that bright laugh of yours that somehow makes everything feel lighter. You are someone's favorite reason to smile, especially mine.</p></div>
+          </details>
+          <details class="open-when">
+            <summary><span>Open when you're having a tough day</span><span class="wax-seal" aria-hidden="true">♥</span></summary>
+            <div class="envelope-note"><p>You do not have to have it all figured out today. Take a breath, take your time, and remember you have already made it through every hard day before this one. I am always in your corner.</p></div>
+          </details>
+          <details class="open-when">
+            <summary><span>Open when you forget how amazing you are</span><span class="wax-seal" aria-hidden="true">♥</span></summary>
+            <div class="envelope-note"><p>You are kind, loyal, funny, and wonderfully yourself. The world is brighter with you in it, and I hope you never forget how deeply loved and appreciated you are.</p></div>
+          </details>
+        </div>
+      </section>
+      <button class="sunset-btn small-btn" type="button" onclick="startTypewriter()">Read it again ↻</button>
+    </div>
+
+    <!-- FLOATING BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Birthday page sections">
+      <button class="nav-item active" type="button" aria-current="page" onclick="switchTab('today', this)"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg></span><span>Today</span></button>
+      <button class="nav-item" type="button" onclick="switchTab('gallery', this)"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 15-5-5L5 20" /></svg></span><span>Gallery</span></button>
+      <button class="nav-item" type="button" onclick="switchTab('gift', this)"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9m-2-5h20v5H2zm10 0v14m0-14H7.5a2.5 2.5 0 1 1 2.45-3A2.5 2.5 0 1 1 12 7zm0 0h4.5a2.5 2.5 0 1 0-2.45-3A2.5 2.5 0 1 0 12 7z" /></svg></span><span>Gift</span></button>
+      <button class="nav-item" type="button" onclick="switchTab('reasons', this)"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" /></svg></span><span>Reasons</span></button>
+      <button class="nav-item" type="button" onclick="switchTab('letter', this)"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></span><span>Letter</span></button>
+    </nav>
+  </main>
+
+  <div id="wish-dialog" class="wish-dialog" role="dialog" aria-modal="true" aria-labelledby="wish-title" aria-hidden="true">
+    <form class="wish-card" id="wish-form">
+      <button class="wish-close" id="wish-close" type="button" aria-label="Close birthday wish">×</button>
+      <p class="eyebrow">MAKE A WISH · LET IT FIND YOU</p>
+      <h2 id="wish-title">A little wish for your next chapter</h2>
+      <label for="wish-text">What are you wishing for?</label>
+      <textarea id="wish-text" rows="3" maxlength="180" required placeholder="Dream something beautiful..."></textarea>
+      <button class="sunset-btn" type="submit">Release my wish <span aria-hidden="true">✦</span></button>
+      <p id="wish-status" class="wish-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <!-- FULL-SCREEN PHOTO LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo memory" aria-hidden="true" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Full memory">
+      <p id="lightbox-caption"></p>
+      <button class="sunset-btn small-btn" type="button" onclick="closeLightbox()">Close</button>
+    </div>
+  </div>
+
+  <div id="developer-panel" class="developer-panel" role="dialog" aria-modal="true" aria-labelledby="developer-title" aria-hidden="true">
+    <div class="developer-card">
+      <p class="eyebrow">LOCAL PREVIEW TOOLS</p>
+      <h2 id="developer-title">Developer preview</h2>
+      <p>Preview is available on this device. Shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd></p>
+      <button class="sunset-btn" id="preview-page-btn" type="button">Open the full birthday page</button>
+      <button class="developer-secondary" id="preview-lock-btn" type="button">Test the countdown screen</button>
+      <button class="developer-secondary" id="close-developer-btn" type="button">Close preview tools</button>
+      <small>This hidden shortcut is for convenience, not security.</small>
+    </div>
+  </div>
+
+  <div id="lantern-layer" class="lantern-layer" aria-hidden="true"></div>
+  <script defer src="app.js"></script>
+</body>
+</html>
