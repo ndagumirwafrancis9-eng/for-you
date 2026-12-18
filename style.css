@@ -22,6 +22,7 @@ body {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 179, 71, 0.18) 0%, transparent 70%);
   animation: float 10s infinite ease-in-out;
+  will-change: transform;
   pointer-events: none;
   z-index: 0;
 }
@@ -69,8 +70,8 @@ body {
 /* Glassmorphism Cards */
 .glass-card {
   background: rgba(26, 11, 46, 0.55);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 179, 71, 0.35);
   border-radius: 24px;
   padding: 24px;
@@ -202,6 +203,7 @@ body {
   font-size: 3rem;
   margin-bottom: 10px;
   animation: pulse 1.8s infinite;
+  will-change: transform;
 }
 .hero-card h2 {
   font-size: 1.25rem;
@@ -362,8 +364,8 @@ body {
   width: 92%;
   max-width: 410px;
   background: rgba(26, 11, 46, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 179, 71, 0.35);
   border-radius: 30px;
   display: flex;
@@ -397,7 +399,7 @@ body {
   position: fixed;
   inset: 0;
   background: rgba(15, 5, 28, 0.9);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(6px);
   z-index: 50;
   align-items: center;
   justify-content: center;
@@ -726,7 +728,7 @@ button:focus-visible {
   justify-content: center;
   padding: 20px;
   background: rgba(20, 8, 20, 0.82);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(6px);
 }
 
 .developer-panel.active {
@@ -879,6 +881,7 @@ textarea:focus-visible {
   background: radial-gradient(circle, rgba(247, 239, 229, 0.92) 0%, rgba(229, 169, 60, 0.66) 28%, rgba(229, 169, 60, 0) 74%);
   box-shadow: 0 0 13px rgba(229, 169, 60, 0.42);
   animation: water-shimmer 7s infinite ease-in-out;
+  will-change: transform;
 }
 
 .bokeh-bg span:nth-child(1) { top: 15%; left: 11%; animation-delay: -1s; }
@@ -922,8 +925,8 @@ textarea:focus-visible {
   border: 1px solid rgba(229, 169, 60, 0.45);
   border-radius: 22px;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62), inset 0 1px rgba(247, 239, 229, 0.04);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .badge {
@@ -1178,6 +1181,7 @@ textarea:focus-visible {
 
 .lock-card.shake {
   animation: lock-shake 420ms ease;
+  will-change: transform;
 }
 
 @keyframes lock-shake {
@@ -1193,6 +1197,7 @@ textarea:focus-visible {
   background: #111015;
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56), inset 0 0 0 1px rgba(229, 169, 60, 0.08);
   transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+  will-change: transform;
 }
 
 .spotlight-card {
@@ -1386,7 +1391,7 @@ textarea:focus-visible {
   justify-content: center;
   padding: 20px;
   background: rgba(5, 5, 7, 0.86);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(6px);
 }
 
 .wish-dialog.active {
@@ -1722,6 +1727,7 @@ textarea:focus-visible {
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transition: transform 760ms cubic-bezier(0.2, 0.72, 0.22, 1);
+  will-change: transform;
 }
 
 .postcard.flipped .postcard-inner {
@@ -2638,7 +2644,7 @@ textarea:focus-visible {
   font-family: Georgia, serif;
   font-size: 1.9rem;
   line-height: 1;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
   transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
@@ -3146,10 +3152,10 @@ body::after {
 
 .ambient-toggle {
   border-color: rgba(255, 215, 0, 0.58);
-  background: rgba(10, 10, 14, 0.86);
+  background: rgba(10, 10, 14, 0.92);
   color: #FFD700;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .ambient-toggle:hover,
@@ -3166,10 +3172,10 @@ body::after {
 .glass-card,
 .lock-card {
   border-color: rgba(255, 30, 86, 0.58);
-  background: rgba(10, 10, 14, 0.88);
+  background: rgba(10, 10, 14, 0.92);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 28px rgba(255, 30, 86, 0.08), inset 0 1px rgba(255, 255, 255, 0.07);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .glass-card::after {
@@ -3282,8 +3288,8 @@ body::after {
   border-color: rgba(255, 30, 86, 0.48);
   background-color: rgba(10, 10, 14, 0.92);
   box-shadow: 0 22px 58px rgba(0, 0, 0, 0.62), 0 0 24px rgba(255, 30, 86, 0.07), inset 0 1px rgba(255, 255, 255, 0.05);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .dedication-card,
@@ -3533,10 +3539,10 @@ body::after {
 
 .wardrobe-arrow {
   border-color: rgba(255, 215, 0, 0.66);
-  background: rgba(10, 10, 14, 0.9);
+  background: rgba(10, 10, 14, 0.92);
   color: #FFFFFF;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .wardrobe-arrow:hover {
@@ -3553,10 +3559,10 @@ body::after {
   width: min(96%, 460px);
   padding: 10px 12px;
   border-color: rgba(255, 30, 86, 0.52);
-  background: rgba(10, 10, 14, 0.9);
+  background: rgba(10, 10, 14, 0.92);
   box-shadow: 0 15px 44px rgba(0, 0, 0, 0.76), 0 0 24px rgba(255, 30, 86, 0.1), inset 0 1px rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(22px);
-  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .nav-item {
@@ -3605,9 +3611,9 @@ body::after {
 .wish-dialog,
 .developer-panel,
 .lightbox {
-  background: rgba(2, 2, 4, 0.94);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  background: rgba(10, 10, 14, 0.92);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .wish-card,

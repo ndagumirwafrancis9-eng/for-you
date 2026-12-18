@@ -56,6 +56,14 @@ const formationBurst = Array.from({ length: 42 }, () => ({
 let lastProgressValue = -1;
 let lastLoadingMessage = -1;
 let splashStartedFading = false;
+let heartAnimationFrame = null;
+
+function stopHeartAnimation() {
+  if (heartAnimationFrame !== null) {
+    cancelAnimationFrame(heartAnimationFrame);
+    heartAnimationFrame = null;
+  }
+}
 
 for (let i = 0; i < totalParticles; i++) {
   const t = (Math.PI * 2 * i) / totalParticles;
@@ -244,12 +252,17 @@ function animateHeart() {
 
   ctx.globalAlpha = 1;
   ctx.shadowBlur = 0;
-  if (elapsed < splashDuration) requestAnimationFrame(animateHeart);
+  if (elapsed < splashDuration) {
+    heartAnimationFrame = requestAnimationFrame(animateHeart);
+  } else {
+    stopHeartAnimation();
+  }
 }
 animateHeart();
 
 // Transition from Splash to Lock Screen after the cinematic reveal.
 setTimeout(() => {
+  stopHeartAnimation();
   splashScreen.classList.remove("active", "fading");
   document.getElementById("lock-screen").classList.add("active");
 }, splashDuration);
@@ -354,6 +367,7 @@ document.getElementById("preview-page-btn").addEventListener("click", () => {
   unlockBtn.setAttribute("aria-disabled", "false");
   unlockBtn.classList.remove("locked");
   unlockBtn.textContent = "Open Your Gift ✨";
+  stopHeartAnimation();
   document.getElementById("splash-screen").classList.remove("active");
   document.getElementById("lock-screen").classList.remove("active");
   document.getElementById("main-app").classList.add("active");
@@ -369,6 +383,7 @@ document.getElementById("preview-lock-btn").addEventListener("click", () => {
   unlockBtn.classList.add("locked");
   unlockBtn.textContent = "Opens December 23";
   updateCountdown();
+  stopHeartAnimation();
   document.getElementById("splash-screen").classList.remove("active");
   document.getElementById("main-app").classList.remove("active");
   document.getElementById("lock-screen").classList.add("active");
